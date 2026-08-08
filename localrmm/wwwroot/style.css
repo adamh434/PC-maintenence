@@ -1449,10 +1449,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .target-pill:hover { background: #d9edf2; }
 .target-switcher-hint { margin-left: 2px; }
 .scope-safety { margin-left: auto; padding: 5px 8px; border-radius: 7px; background: var(--ok-soft); color: var(--ok); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.endpoint-command-search { margin: 0 0 16px; padding: 18px 20px; border: 1px solid #cbdde2; border-radius: 14px; background: linear-gradient(135deg,#f8fbfc,#edf5f6); box-shadow: none; }
+.endpoint-command-search { z-index: 20; margin: 0 0 16px; padding: 18px 20px; overflow: visible; border: 1px solid #cbdde2; border-radius: 14px; background: linear-gradient(135deg,#f8fbfc,#edf5f6); box-shadow: none; }
 .endpoint-command-search .workspace-heading { display: grid; grid-template-columns: 1fr; }
 .endpoint-command-search .workspace-heading h3 { margin-top: 5px; font-size: 17px; }
 .endpoint-search-box input { min-height: 46px; padding-left: 43px; border-color: #cbd8dd !important; background: #fff; }
+.endpoint-search-results { z-index: 2; }
 .endpoint-tabs { position: sticky; top: 78px; z-index: 15; display: flex; gap: 2px; margin: 0 0 18px; padding: 5px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.94); box-shadow: 0 8px 22px rgba(22,32,42,.055); backdrop-filter: blur(12px); }
 .endpoint-tab { min-height: 36px; padding: 8px 12px; border-radius: 8px; font-size: 11.5px; font-weight: 650; }
 .endpoint-tab.active { background: #163b4a; color: #fff; box-shadow: 0 4px 10px rgba(22,59,74,.15); }
