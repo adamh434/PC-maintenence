@@ -68,7 +68,7 @@ for (const [name, keys, expected] of [
     throw new Error(`${name} search catalog is incomplete or has duplicate destinations: ${duplicates.join(", ") || `${keys.length}/${expected} entries`}`);
 }
 if (html.includes("{{") || html.includes("url_for(")) throw new Error("Flask template syntax remains in index.html");
-if (!html.includes('/app.js?v=7') || !html.includes('/style.css?v=7')) throw new Error("Versioned static asset paths are missing");
+if (!html.includes('/app.js?v=8') || !html.includes('/style.css?v=8')) throw new Error("Versioned static asset paths are missing");
 if (!program.includes('app.UseStaticFiles(new StaticFileOptions') ||
     !program.includes('headers["Cache-Control"] = "no-store, no-cache, must-revalidate"'))
   throw new Error("UI assets can still be mixed across application versions by the browser cache");
@@ -112,6 +112,9 @@ if ((js.match(/getElementById\("refresh-dashboard"\).*addEventListener\("click"/
 if (!css.includes('2026 endpoint-operations interface') || !css.includes('.fleet-brief') ||
     !css.includes('.workspace-tabs') || !css.includes('@layer legacy-features'))
   throw new Error("The endpoint-operations visual system is incomplete or has lost its legacy isolation layer");
+if (!css.includes('.endpoint-command-search { z-index: 20;') || !css.includes('.endpoint-search-results { z-index: 2; }') ||
+    !css.includes('.endpoint-tabs { position: sticky; top: 78px; z-index: 15;'))
+  throw new Error("Device command search results can be clipped beneath the sticky endpoint tabs");
 const staticButtons = [...html.matchAll(/<button\b([^>]*)>/g)].map(match => match[1]);
 const unwiredButtonIds = staticButtons.flatMap(attributes => {
   const id = attributes.match(/\bid="([^"]+)"/)?.[1];
